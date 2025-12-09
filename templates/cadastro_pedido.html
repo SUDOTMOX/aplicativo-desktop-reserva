@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Criar Pedido{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h2 class="text-warning mb-4">Criar Novo Pedido</h2>
+            <p class="text-muted">Demonstração da **Associação** (Cliente) e **Composição** (Itens do Pedido).</p>
+
+            <div class="card shadow-sm p-4">
+                <form method="POST" action="{{ url_for('cadastrar_pedido_web') }}">
+                    
+                    <div class="mb-4">
+                        <label for="cliente_id" class="form-label fw-bold text-primary">Cliente Associado (Associação):</label>
+                        <select id="cliente_id" name="cliente_id" class="form-select" required>
+                            <option value="" disabled selected>-- Selecione um Cliente --</option>
+                            {% for cid, cliente in clientes %}
+                                <option value="{{ cid }}">{{ cliente.nome }} (ID: {{ cid }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-success">Itens do Pedido (Composição):</label>
+                        <div class="border rounded p-3 bg-light">
+                            {% if produtos %}
+                                {% for pid, produto in produtos %}
+                                    <div class="d-flex align-items-center justify-content-between p-2 mb-1 border-bottom bg-white rounded">
+                                        <label class="form-label mb-0 me-auto">
+                                            {{ produto.nome }} 
+                                            <span class="text-muted small">(R$ {{ "%.2f"|format(produto.preco) }})</span>
+                                        </label>
+                                        
+                                        <input type="hidden" name="produto_id" value="{{ pid }}">
+                                        <input type="number" id="qty_{{ pid }}" name="quantidade_{{ pid }}" min="0" value="0" class="form-control form-control-sm" style="width: 80px;">
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-danger">Nenhum produto cadastrado para venda.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning btn-lg text-dark">Finalizar e Salvar Pedido</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
